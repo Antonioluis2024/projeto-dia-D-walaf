@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Lixo Eletrônico</title>
+        <style>
+            header {
+                background-color: #288337;
+                color: #000000;
+                text-align: center;
+                max-width: 800px;
+                margin: 0 auto;
+                padding: 16px;
+                border: 5px solid #0c3117;
+                border-bottom: none;
+                box-sizing: border-box;
+            }
+
+
+            /* Estilo da barra de navegação por abas */
+            nav.abas {
+                display: flex;
+                max-width: 800px;
+                margin: 0 auto;
+                background-color: #1e6329;
+                border-left: 5px solid #0c3117;
+                border-right: 5px solid #0c3117;
+                box-sizing: border-box;
+            }
+
+
+            .aba-btn {
+                flex: 1;
+                background-color: #1e6329;
+                color: #ffffff;
+                border: none;
+                padding: 12px 8px;
+                cursor: pointer;
+                font-weight: bold;
+                font-size: 0.9rem;
+                transition: background-color 0.2s;
+                border-radius: 0;
+                margin: 0;
+            }
+
+
+            .aba-btn:hover {
+                background-color: #288337;
+            }
+
+
+            .aba-btn.ativa {
+                background-color: #93e0a0;
+                color: #000000;
+            }
+
+
+            main {
+                background-color: #93e0a0;
+                color: #000000;
+                max-width: 800px;
+                margin: 0 auto;
+                padding: 16px;
+                border: 5px solid #0c3117;
+                border-top: none;
+                box-sizing: border-box;
+            }
+
+
+            /* Controle de visibilidade das abas */
+            .conteudo-aba {
+                display: none;
+            }
+
+
+            .conteudo-aba.ativa {
+                display: block;
+            }
+
+
+            /* Container de cada postagem (imagem + texto lado a lado) */
+            .post {
+                display: flex;
+                align-items: center; /* Centraliza verticalmente a imagem e o texto */
+                gap: 20px; /* Espaço entre a imagem e o texto */
+                margin-bottom: 24px;
+                background-color: rgba(255, 255, 255, 0.2);
+                padding: 16px;
+                border-radius: 8px;
+            }
+
+
+            /* Ajuste proporcional da imagem */
+            .post img {
+                width: 250px; /* Largura fixa adequada para ficar ao lado do texto */
+                height: 200px; /* Altura proporcional */
+                object-fit: cover; /* Evita que a imagem fique distorcida */
+                border-radius: 6px;
+                flex-shrink: 0; /* Impede a imagem de espremer em telas menores */
+            }
+
+
+            /* Estilo do conteúdo de texto */
+            .post-conteudo {
+                flex: 1; /* Faz o texto ocupar o restante do espaço disponível */
+            }
+
+
+            .artigo-autor {
+                font-weight: bold;
+            }
+
+
+            .post-conteudo button {
+                cursor: pointer;
+                padding: 6px 12px;
+                margin-right: 8px;
+                border: 1px solid #0c3117;
+                border-radius: 4px;
+                background-color: #ffffff;
+            }
+
+
+            /* Responsividade para telas menores (celulares) */
+            @media (max-width: 600px) {
+                nav.abas {
+                    flex-direction: column;
+                }
+                .post {
+                    flex-direction: column; /* Empilha a imagem acima do texto em telas pequenas */
+                    text-align: center;
+                }
+                .post img {
+                    width: 100%;
+                    height: auto;
+                }
+            }
+        </style>
+    </head>
+   
+    <body>
+        <header>
+            <h1>Lixo Eletrônico</h1>
+            <h3>Por: Larissa, Moises, Wallef, Maria, Keila, Tauany</h3>
+            <p>Guia prático para recuperação de componentes, objetivos do trabalho, diretrizes de segurança e questões de reflexão.</p>
+        </header>
+
+
+        <!-- Menu de Abas -->
+        <nav class="abas">
+            <button class="aba-btn ativa" onclick="abrirAba(event, 'aba1')">Geral</button>
+            <button class="aba-btn" onclick="abrirAba(event, 'aba2')">Segurança</button>
+            <button class="aba-btn" onclick="abrirAba(event, 'aba3')">Reutilização</button>
+            <button class="aba-btn" onclick="abrirAba(event, 'aba4')">Conclusões</button>
+        </nav>
+
+
+        <main>
+            <!-- ABA 1: Conteúdo Original (Geral) -->
+            <div id="aba1" class="conteudo-aba ativa">
+                <article>
+                    <!-- Primeiro Bloco -->
+                    <div class="post">
+                        <img src="https://greeneletron.org.br/wp-content/uploads/2026/01/reciclagem-chatgpt-ia-green-eletron_15-termos-logistica-reversa-lixo-eletronico-1280x975-1-820x532.webp" alt="Lixo Eletrônico">
+                        <div class="post-conteudo">
+                            <p>O lixo eletrônico (ou e-lixo) engloba aparelhos eletroeletrônicos descartados — como celulares, computadores e eletrodomésticos —, representando o tipo de resíduo que mais cresce no mundo devido ao consumo acelerado e à rápida obsolescência tecnológica. Seu descarte incorreto no lixo comum ou em aterros é um grave problema, pois esses equipamentos contêm substâncias altamente tóxicas (como chumbo e mercúrio) que contaminam o solo e a água, além de desperdiçar minerais valiosos (como ouro e cobre) que poderiam ser reaproveitados. Por isso, a solução sustentável exige o encaminhamento desses materiais para a logística reversa, pontos de coleta específicos ou cooperativas de reciclagem especializadas.</p>
+                            <p class="artigo-autor">Fonte: Gemini</p>
+                            <button>🗑️ <span>0</span></button>
+                            <button>📱 <span>0</span></button>
+                        </div>
+                    </div>
+
+
+                    <!-- Segundo Bloco -->
+                    <div class="post">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNbuL3XaTuKbmz-2e-iLXpftqMdil8ZgInU-vlLHmXuQ&s=10" alt="Reutilização de peças">
+                        <div class="post-conteudo">
+                            <h1>Reutilização de peças eletrônicas</h1>
+                            <h3>A reutilização do lixo eletrônico consiste em dar novos usos a aparelhos e componentes antes do descarte definitivo</h3>
+                            <p>COMPONENTES DE CIRCUITOS: Resistores, capacitores e transistores retirados de placas velhas para consertos rápidos ou projetos de robótica.</p>
+                            <p>FONTES DE ALIMENTAÇÃO E CABO: Uso de fontes velhas para alimentar projetos caseiros (como tiras de LED) e cabos para conexões diversas.</p>
+                            <p>COOLERS E VENTOINHAS: Adaptação de pequenas ventoinhas para resfriar computadores, consoles ou sistemas de exaustão artesanais.</p>
+                            <p>ARMAZENAMENTO E MEMORIA: Reaproveitamento de HDs/SSDs antigos como discos externos e módulos de RAM para dar upgrade em outros PCs.</p>
+                            <p>MOTORES E CONECTORES: Motores de passo e conectores (USB, P2) retirados de drives de CD/DVD e impressoras para protótipos de eletrônica.</p>
+                            <button>🗑️ <span>0</span></button>
+                            <button>📱 <span>0</span></button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+
+            <!-- ABA 2: Diretrizes de Segurança -->
+            <div id="aba2" class="conteudo-aba">
+                <article>
+                    <div class="post">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJ0ALL9GoNocR1c18hpeiUjdoM7QOAR1NQEL4COY1Bwr3LKALFQD9ADRg&s=10" alt="Diretrizes de Segurança">
+                        <div class="post-conteudo">
+                            <h1>Segurança e Manuseio na Reutilização de Eletrônicos</h1>
+                            <h3>Práticas essenciais e cuidados técnicos para prevenção de acidentes na recuperação de componentes.</h3>
+                            <p>A segurança na reutilização de peças eletrônicas é fundamental para evitar acidentes e exige cuidados rigorosos durante todo o processo de manipulação. A principal prioridade é o descarregamento prévio de grandes capacitores — presentes em fontes de alimentação e eletrodomésticos — utilizando resistores adequados para eliminar o risco de choques elétricos graves, mesmo com os aparelhos fora da tomada. Além disso, o uso de Equipamentos de Proteção Individual (EPIs), como óculos de segurança contra respingos de solda quente e estilhaços de fiação, é indispensável, assim como o trabalho em ambientes bem ventilados para evitar a inalação de fumaças tóxicas liberadas no derretimento do estanho. Por fim, deve-se descartar imediatamente baterias danificadas ou estufadas devido ao risco de incêndio e manusear ferramentas térmicas e cortantes com atenção constante para garantir um fluxo de trabalho 100% seguro.</p>
+                            <button>🗑️ <span>0</span></button>
+                            <button>📱 <span>0</span></button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+
+            <!-- ABA 3: Recuperação de Componentes -->
+            <div id="aba3" class="conteudo-aba">
+                <article>
+                    <div class="post">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqmNiTzQm5h8seR8JLYGhxJNWUJXBCidVy7T98Oig3cg&s" alt="Recuperação de Componentes">
+                        <div class="post-conteudo">
+                            <h1>Guia de Componentes: O Que Pode Ser Reutilizado</h1>
+                            <h3>Principais Peças Recuperáveis de Aparelhos Antigos e Suas Novas Aplicações</h3>
+                            <p>Diversos componentes elétricos e eletrônicos de alto valor prático podem ser facilmente resgatados de equipamentos em desuso para dar vida a novos projetos. De impressoras e leitores de disco antigos, é possível extrair motores elétricos (de passo ou DC) e sensores ópticos perfeitos para projetos de robótica e automação. Computadores e roteadores obsoletos fornecem fontes de alimentação chaveadas, ventoinhas de refrigeração e dissipadores de alumínio, ideais para montar fontes de bancada e resfriar circuitos. Além disso, placas-mãe e eletrodomésticos contêm uma vasta variedade de peças fundamentais — como relés, interruptores, capacitores, resistores, LEDs e displays — que podem ser testados e reutilizados na manutenção de placas ou em protótipos com Arduino e protoboards, reduzindo significativamente os custos com novos materiais.</p>
+                            <button>📱 <span>0</span></button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+
+            <!-- ABA 4: Questões de Reflexão -->
+            <div id="aba4" class="conteudo-aba">
+                <article>
+                    <div class="post">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgBpmh0wAzMicgBQjd2M52l8SoCcub6uVXEUMNSv_7aw&s=10" alt="Reflexão e Conscientização">
+                        <div class="post-conteudo">
+                            <h1>Considerações Finais: O Futuro da Eletrônica Sustentável</h1>
+                            <h3>A União Entre Conhecimento Técnico, Redução de Resíduos e Inovação Prática</h3>
+                            <p>A reutilização de peças e componentes eletrônicos se consolida como uma solução inteligente e necessária para enfrentar o desafio global do lixo eletrônico. Ao aliar o mapeamento consciente de materiais à aplicação de normas rigorosas de segurança, é possível resgatar circuitos e peças perfeitamente funcionais que seriam descartados, reduzindo o impacto ambiental e os custos de produção. Mais do que uma escolha ecológica, essa prática estimula o aprendizado prático, incentiva a cultura maker e promove a economia circular, provando que a tecnologia do futuro passa indispensavelmente pela transformação sustentável do que já temos hoje.</p>
+                            <button>🗑️ <span>0</span></button>
+                            <button>📱 <span>0</span></button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </main>
+
+
+        <script>
+            // Função para alternar entre as abas
+            function abrirAba(event, idAba) {
+                // Esconde todas as abas
+                const conteudos = document.querySelectorAll(".conteudo-aba");
+                conteudos.forEach(conteudo => conteudo.classList.remove("ativa"));
+
+
+                // Remove a classe 'ativa' de todos os botões
+                const botoesAbas = document.querySelectorAll(".aba-btn");
+                botoesAbas.forEach(btn => btn.classList.remove("ativa"));
+
+
+                // Mostra a aba atual e marca o botão como ativo
+                document.getElementById(idAba).classList.add("ativa");
+                event.currentTarget.classList.add("ativa");
+            }
+
+
+            // Contador dos botões de reação
+            const botoesReacao = document.querySelectorAll(".post-conteudo button");
+           
+            botoesReacao.forEach(function(botao) {
+                let curtiu = false;
+                botao.addEventListener("click", function() {
+                    console.log("fui clicado");
+                    let texto = botao.querySelector("span");
+                    if (curtiu === false){
+                        texto.textContent = Number(texto.textContent) + 1;
+                        curtiu = true;
+                    } else {
+                        texto.textContent--;
+                        curtiu = false;
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>
